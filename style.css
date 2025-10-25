@@ -1,0 +1,142 @@
+/* ================================
+   ЗМІННІ
+================================ */
+:root {
+    --primary-color: darkblue;
+    --hover-color: purple;
+    --bg-light: #eee;
+    --text-color: #000;
+
+    --padding-sm: 0.5rem;
+    --padding-md: 1rem;
+    --padding-lg: 2rem;
+
+    --font-base: 16px;
+    --font-small: 14px;
+    --font-large: 18px;
+}
+
+/* ================================
+   БАЗОВІ СТИЛІ
+================================ */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    font-size: var(--font-base);
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* ================================
+   КНОПКА
+================================ */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    text-decoration: none;
+    padding: var(--padding-sm) var(--padding-md);
+    border-radius: 0.5rem;
+    transition: 0.5s ease;
+    font-size: var(--font-base);
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: var(--hover-color);
+    opacity: 0.8;
+}
+
+/* ================================
+   ПОШУКОВА ЛІНІЯ
+================================ */
+.search-line {
+    background-color: var(--bg-light);
+    padding: var(--padding-md);
+}
+
+.search-line-container {
+    max-width: 90%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; /* адаптація при малих екранах */
+}
+
+.search-text {
+    font-weight: bold;
+    font-size: var(--font-large);
+    margin: 0;
+}
+
+.search-form input {
+    padding: var(--padding-sm);
+    border: 1px solid #ccc;
+    border-radius: 0.3rem;
+    width: 200px;
+    max-width: 100%;
+}
+
+/* ================================
+   МЕДІА-ЗАПИТИ (адаптивність)
+================================ */
+
+/* --- Для екранів до 768px (планшети) --- */
+@media (max-width: 768px) {
+    :root {
+        --font-base: 15px;
+        --font-large: 17px;
+    }
+
+    .search-line-container {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .search-text {
+        margin-bottom: var(--padding-sm);
+    }
+
+    .search-form input {
+        width: 100%;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* --- Для екранів до 480px (мобільні телефони, 375px+) --- */
+@media (max-width: 480px) {
+    :root {
+        --font-base: 14px;
+        --font-large: 16px;
+    }
+
+    body {
+        padding: var(--padding-sm);
+    }
+
+    .search-line {
+        padding: var(--padding-sm);
+    }
+
+    .btn {
+        padding: var(--padding-sm);
+        font-size: var(--font-small);
+    }
+
+    .search-form input {
+        padding: var(--padding-sm);
+        font-size: var(--font-small);
+    }
+}
